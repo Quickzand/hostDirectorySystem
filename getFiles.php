@@ -1,74 +1,44 @@
 <?php
-if (isset($_GET["directory"])) {
-    $basePath = "../" . $_GET["directory"];
-    $dirs = scandir('../' . $_GET["directory"]);
-} else {
-    $basePath = '../~matthew';
-    $dirs = scandir('../');
-}
-$files[] = array();
+// Lists one folder inside Sites as JSON.
+require __DIR__ . '/lib.php';
 
-class File
+$directory = requestedDirectory();
+$atRoot = $directory === sitesRoot();
+$names = scandir($directory);
+if ($names === false) {
+    sendJson(['error' => 'That folder could not be read.'], 403);
+}
+
+// A folder's own date ignores edits to the files in it, so look one level down.
+function lastEdited(string $folder): int
 {
-    public $name;
-    public $size;
-    public $date;
-    public $type;
-    public $path;
-    public $fileType;
-    public $ext;
-    public $icon;
-}
-
-
-
-
-foreach ($dirs as $dir) {
-    if ($dir != "." && $dir != ".." && $dir != ".DS_Store") {
-        $tempFile = new stdClass();
-        $tempFile->path = $basePath . "/" . $dir;
-        $tempFile->name = $dir;
-        $tempFile->modifyDate = date("m/d/Y", filemtime($tempFile->path));
-        if (is_dir($tempFile->path)) {
-            $tempFile->type = "folder";
-        } else {
-            $tempFile->type = "file";
-            $ext = pathinfo($tempFile->path, PATHINFO_EXTENSION);
-            $tempFile->ext = $ext;
-            $tempFile->icon = getFileIcon($ext);
+    $latest = 0;
+    foreach (@scandir($folder) ?: [] as $name) {
+        if (!in_array($name, IGNORED, true) && $name !== '.git') {
+            $latest = max($latest, (int) @filemtime("$folder/$name"));
         }
-        array_push($files, $tempFile);
     }
+    return $latest ?: (int) @filemtime($folder);
 }
 
-function getFileIcon($ext)
-{
-    switch ($ext) {
-        case "html":
-        case "htm":
-            return "fileIcons/html.png";
-            break;
-        case "php":
-            return "fileIcons/php.png";
-            break;
-        case "txt":
-            return "fileIcons/txt.png";
-            break;
-        case "css":
-            return "fileIcons/css.png";
-            break;
-        case "js":
-            return "fileIcons/js.png";
-            break;
-        case "jpg":
-        case "jpeg":
-        case "png":
-        case "gif":
-            return "fileIcons/image.png";
-            break;
+$files = [];
+foreach ($names as $name) {
+    if (in_array($name, IGNORED, true)) {
+        continue;
     }
+    $path = "$directory/$name";
+    $isFolder = is_dir($path);
+    $preview = "previews/$name.jpg";
+    $files[] = [
+        'name' => $name,
+        'type' => $isFolder ? 'folder' : 'file',
+        'size' => $isFolder ? null : (int) @filesize($path),
+        'modified' => $isFolder && $atRoot ? lastEdited($path) : (int) @filemtime($path),
+        'hasSite' => $isFolder && (is_file("$path/index.html") || is_file("$path/index.php")),
+        'preview' => $atRoot && $isFolder && is_file(__DIR__ . "/$preview")
+            ? 'previews/' . rawurlencode($name) . '.jpg?v=' . filemtime(__DIR__ . "/$preview")
+            : null,
+    ];
 }
 
-
-
-print(json_encode($files));
+sendJson(['path' => $directory, 'files' => $files]);
