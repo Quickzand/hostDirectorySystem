@@ -1,0 +1,244 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap");
+
+:root {
+	--main-bg-color: #222;
+	--translucent-bg-color: rgba(2, 2, 2, 0.5);
+	--translucent-active-color: rgba(2, 2, 2, 0.5);
+	--translucent-accent-color: rgba(253, 253, 253, 0.8);
+	--grain-texture: url(data:image/png;base64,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);
+}
+
+body {
+	width: 100vw;
+	overflow-x: hidden;
+	padding: 0;
+	margin: 0;
+	background-image: var(--grain-texture);
+	background-color: var(--main-bg-color);
+	background-position: center;
+	color: white;
+	font-family: "Roboto", sans-serif;
+}
+
+#list {
+	display: flex;
+	width: 100%;
+	place-items: center;
+	align-content: center;
+	flex-direction: column;
+	margin-top: 4rem;
+}
+
+.listItemContainer {
+	display: flex;
+	width: 97%;
+	height: 3rem;
+	padding: 0.5rem;
+	font-size: 1.5rem;
+	cursor: pointer;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	border-radius: 0.75rem;
+	background-color: var(--translucent-bg-color);
+	backdrop-filter: blur(200px);
+	margin-bottom: 1rem;
+}
+
+.listItemContainer:hover {
+	background-color: var(--translucent-active-color);
+	filter: brightness(1.6);
+}
+
+.icon {
+	height: 100%;
+}
+
+.vsIcon {
+	display: none;
+}
+
+.leftSide {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	height: 100%;
+	width: max(85%, 5rem);
+}
+
+.itemName {
+	margin-left: 10px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	overflow: hidden;
+}
+
+nav {
+	height: 3.5rem;
+	top: 0;
+	position: fixed;
+	display: flex;
+	backdrop-filter: blur(20px);
+	-webkit-backdrop-filter: blur(20px);
+	width: 100%;
+	transition: background-color 0.5s ease-in-out;
+	z-index: 10;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	/* overflow: hidden; */
+	/* justify-content: center; */
+	align-items: center;
+}
+
+.navButton {
+	height: 3rem;
+	width: 3rem;
+	cursor: pointer;
+	display: grid;
+	place-items: center;
+}
+
+.navButton svg {
+	fill: var(--translucent-accent-color);
+	width: 2.5rem;
+	height: 2.5rem;
+}
+
+#navBackgroundGlow {
+	position: fixed;
+	top: 0;
+	width: 100%;
+	height: 20vh;
+	transition: background-color 0.5s ease-in-out;
+	opacity: 0.1;
+	z-index: 10;
+	filter: blur(100px);
+	pointer-events: none;
+}
+
+html[data-scroll="0"] #navBackgroundGlow {
+	background-color: none;
+}
+
+html:not([data-scroll="0"]) #navBackgroundGlow {
+	background-color: aquamarine;
+}
+
+html[data-scroll="0"] nav {
+	background-color: none;
+}
+
+html:not([data-scroll="0"]) #navBackgroundGlow {
+	background-color: rgba(2, 2, 2, 0.1);
+}
+
+#currentDirectoryHeader {
+	font-size: 3rem;
+	margin-left: 2rem;
+	margin-right: 2rem;
+
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	overflow: hidden;
+	padding-left: 1rem;
+	padding-right: 1rem;
+}
+
+.itemType {
+	width: 13rem;
+}
+
+.custom-select {
+	position: relative;
+	margin-right: 1rem;
+}
+
+.custom-select select {
+	display: none;
+	/*hide original SELECT element:*/
+}
+
+.select-selected {
+	background-color: var(--translucent-bg-color);
+	font-size: 3rem;
+	min-width: 8rem;
+}
+
+/*style the arrow inside the select element:*/
+.select-selected:after {
+	position: absolute;
+	content: "";
+	top: 14px;
+	right: 10px;
+	width: 0;
+	height: 0;
+	border: 6px solid transparent;
+	border-color: #fff transparent transparent transparent;
+}
+
+/*point the arrow upwards when the select box is open (active):*/
+.select-selected.select-arrow-active:after {
+	border-color: transparent transparent #fff transparent;
+	top: 7px;
+}
+
+/*style the items (options), including the selected item:*/
+.select-items div,
+.select-selected {
+	color: #ffffff;
+	padding: 8px 16px;
+	border: 1px solid transparent;
+	border-color: transparent transparent rgba(0, 0, 0, 0.1) transparent;
+	cursor: pointer;
+	user-select: none;
+	font-size: 1rem;
+}
+
+/*style items (options):*/
+.select-items {
+	position: absolute;
+	background-color: var(--translucent-bg-color);
+	top: 100%;
+	left: 0;
+	right: 0;
+	z-index: 99;
+}
+
+/*hide the items when the select box is closed:*/
+.select-hide:not(.select-selected) {
+	display: none;
+}
+
+.select-items div:hover,
+.same-as-selected {
+	background-color: rgba(0, 0, 0, 0.1);
+}
+
+#reverseButton svg {
+	transition: transform 0.25s ease-in-out;
+}
+
+.flipped svg {
+	transform-origin: center;
+	transform: rotate(180deg);
+}
+
+#search {
+	background-color: var(--translucent-bg-color);
+	border-radius: 0.5rem;
+	padding: 0.5rem;
+	margin-right: 1rem;
+	color: white;
+	box-shadow: none;
+	border: none;
+	height: 1.5rem;
+	width: 50%;
+}
+
+.hidden {
+	display: none;
+}
+
+.selected {
+	outline: solid 0.25rem var(--translucent-accent-color);
+}
